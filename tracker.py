@@ -1,53 +1,77 @@
-# Project: Expense Tracker - Installment 3
+# Project: Expense Tracker - Installment 5
 # Author: Heirosdule Nadala
-# Expense tracker that does math (subtotal, tax, budget)
+# Expense tracker with working menu
 
 print("=" * 40)
 print(" " * 10 + "EXPENSE TRACKER")
 print(" " * 5 + "Know where your money goes.")
 print("=" * 40)
+print()
 
-print()
-print("MAIN MENU")
-print("  [1] Add an expense" + " " * 12 + "(coming soon)")
-print("  [2] View all expenses" + " " * 9 + "(coming soon)")
-print("  [3] Show total spent" + " " * 10 + "(coming soon)")
-print("  [4] Exit" + " " * 22 + "(coming soon)")
-print()
 
 name = input("What's your name? ")
-print("Welcome,", name + "! Let's log two expenses.")
+tax_percent = float(input("Tax rate %? "))
+budget = float(input("Your budget? "))
+
+print("Welcome,", name + "!")
+print()
 
 subtotal = 0
+count = 0
 
-item1 = input("First expense? ")
-amount1 = float(input("Amount? "))
-subtotal = subtotal + amount1
+while True:
+    
+    print("MAIN MENU")
+    print("  [1] Add an expense")
+    print("  [2] View all expenses (coming soon)")
+    print("  [3] Show total spent")
+    print("  [4] Exit")
+    
+    choice = input("Choose 1-4: ")
 
-item2 = input("Second expense? ")
-amount2 = float(input("Amount? "))
-subtotal = subtotal + amount2
+    if choice == "1":
+        amount = float(input("Amount? "))
 
-average = subtotal / 2
+       
+        if amount > 200:
+            print("  Huge expense - are you sure?")
+        elif amount > 100:
+            print("  Big expense.")
+        elif amount > 50:
+            print("  Moderate expense.")
+        else:
+            print("  Small expense.")
 
-tax_percent = float(input("Tax rate %? "))
-tax = subtotal * (tax_percent / 100)
-total = subtotal + tax
+        subtotal = subtotal + amount
+        count = count + 1
 
-budget = float(input("Your budget? "))
-over_budget = total > budget
-left = budget - total
+    elif choice == "2":
+        print("  Coming soon: the tracker can't remember each item yet.")
 
-print()
-print("-" * 40)
-print("SUMMARY")
-print("  -", item1 + ":\t$" + str(amount1))
-print("  -", item2 + ":\t$" + str(amount2))
-print("Subtotal:\t$" + str(subtotal))
-print("Average:\t$" + str(average))
-print("Tax (" + str(tax_percent) + "%):\t$" + str(tax))
-print("Grand total:\t$" + str(total))
-print("Over budget?\t" + str(over_budget))
-print("Left in budget:\t$" + str(left))
-print("-" * 40)
-print("Made by:", name, "|  Installment 3")
+    elif choice == "3":
+        tax = subtotal * (tax_percent / 100)
+        total = subtotal + tax
+
+        print("  Expenses:     " + str(count))
+        print("  Subtotal:     $" + str(subtotal))
+        print("  Tax (" + str(tax_percent) + "%):  $" + str(tax))
+        print("  Grand total:  $" + str(total))
+
+       
+        if total > budget:
+            print("  Over budget by $" + str(total - budget) + "!")
+        elif total > budget * 0.9:
+            print("  Careful: only $" + str(budget - total) + " left.")
+        else:
+            print("  Within budget. $" + str(budget - total) + " left.")
+
+    elif choice == "4":
+        print("Goodbye,", name + "!")
+        print("-" * 40)
+        print("Made by:", name, "|  Installment 5")
+        break
+
+    else:
+        print("  Please choose 1, 2, 3 or 4.")
+
+    print()     
