@@ -1,5 +1,5 @@
 # Project: Expense Tracker - Installment 3
-# Author: Your Full Name
+# Author: Heirosdule Nadala
 # Expense tracker that does math (subtotal, tax, budget)
 
 print("=" * 40)
