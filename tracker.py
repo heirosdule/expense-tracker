@@ -1,4 +1,4 @@
-# Project: Expense Tracker - Installment 3
+# Project: Expense Tracker - Installment 4
 # Author: Heirosdule Nadala
 # Expense tracker that does math (subtotal, tax, budget)
 
@@ -20,13 +20,41 @@ print("Welcome,", name + "! Let's log two expenses.")
 
 subtotal = 0
 
+
 item1 = input("First expense? ")
 amount1 = float(input("Amount? "))
+
+
+if amount1 > 200:
+    print("  Huge expense - are you sure?")
+elif amount1 > 100:
+    print("  Big expense.")
+elif amount1 > 50:
+    print("  Moderate expense.")
+else:
+    print("  Small expense.")
+
 subtotal = subtotal + amount1
+
 
 item2 = input("Second expense? ")
 amount2 = float(input("Amount? "))
+
+
+if amount2 > 200:
+    print("  Huge expense - are you sure?")
+elif amount2 > 100:
+    print("  Big expense.")
+elif amount2 > 50:
+    print("  Moderate expense.")
+else:
+    print("  Small expense.")
+
 subtotal = subtotal + amount2
+
+
+if amount1 > 100 and amount2 > 100:
+    print("  Two big expenses in a row - slow down!")
 
 average = subtotal / 2
 
@@ -38,6 +66,7 @@ budget = float(input("Your budget? "))
 over_budget = total > budget
 left = budget - total
 
+
 print()
 print("-" * 40)
 print("SUMMARY")
@@ -47,7 +76,14 @@ print("Subtotal:\t$" + str(subtotal))
 print("Average:\t$" + str(average))
 print("Tax (" + str(tax_percent) + "%):\t$" + str(tax))
 print("Grand total:\t$" + str(total))
-print("Over budget?\t" + str(over_budget))
-print("Left in budget:\t$" + str(left))
+
+
+if total > budget:
+    print("Over budget by $" + str(total - budget) + "!")
+elif total > budget * 0.9:
+    print("Careful: only $" + str(budget - total) + " left.")
+else:
+    print("Within budget. $" + str(budget - total) + " left.")
+
 print("-" * 40)
-print("Made by:", name, "|  Installment 3")
+print("Made by:", Heirosdule Nadala, "|  Installment 4")
