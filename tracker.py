@@ -42,11 +42,7 @@ def size_message(amount):
     elif amount > 50:
         return "Moderate expense."
     else:
-<<<<<<< HEAD
-        print("  Please choose 1, 2, 3 or 4.")
-=======
         return "Small expense."
-
 
 def ask_number(prompt):
     """Ask until the user enters a valid number."""
@@ -201,4 +197,3 @@ def main():
 
 
 main()
->>>>>>> a687bf2 (Installment 7: remembers and never crashes)
