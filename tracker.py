@@ -73,9 +73,3 @@ while True:
 
     else:
         print("  Please choose 1, 2, 3 or 4.")
-
-<<<<<<< HEAD
-    print()     
-=======
-    print()     
->>>>>>> f5cf70931497f6a29ecdb634ca3f0a7117478f44
