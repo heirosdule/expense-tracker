@@ -1,5 +1,5 @@
 
-# Project: Expense Tracker - Installment 6
+# Project: Expense Tracker - Installment 7
 # Author: Heirosdule Nadala
 # Expense tracker with functions, saved expenses, and error handling
 
